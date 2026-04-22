@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用面接シート｜ULU GROUP</title>
+<!-- QRコード生成ライブラリ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:        #1F4E79;
+    --navy-light:  #2E6DA4;
+    --navy-bg:     #EBF3FB;
+    --applicant:   #1a6e3c;
+    --applicant-light: #22a85a;
+    --applicant-bg: #edfaf3;
+    --gray-light:  #F5F7FA;
+    --gray-border: #D0D7E3;
+    --text:        #1A1A2E;
+    --radius:      10px;
+  }
+
+  body {
+    font-family: "游ゴシック", "Yu Gothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #F0F4F9;
+    line-height: 1.7;
+  }
+
+  /* ===== ヘッダー ===== */
+  .page-header {
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    transition: background 0.3s;
+  }
+  .page-header.mode-interviewer { background: var(--navy); }
+  .page-header.mode-applicant   { background: var(--applicant); }
+  .page-header .logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .page-header .subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-left: auto;
+  }
+
+  /* ===== モード切替タブ ===== */
+  .mode-tabs {
+    display: flex;
+    max-width: 860px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    gap: 8px;
+  }
+  .mode-tab {
+    flex: 1;
+    padding: 14px 10px;
+    border: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .mode-tab.interviewer {
+    background: #d0dff0;
+    color: var(--navy);
+  }
+  .mode-tab.interviewer.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .mode-tab.applicant {
+    background: #c8ead8;
+    color: var(--applicant);
+  }
+  .mode-tab.applicant.active {
+    background: var(--applicant);
+    color: #fff;
+  }
+
+  /* ===== メインコンテナ ===== */
+  .container {
+    max-width: 860px;
+    margin: 0 auto 60px;
+    padding: 0 16px;
+  }
+
+  /* ===== モードバナー ===== */
+  .mode-banner {
+    padding: 14px 20px;
+    border-radius: 0 0 var(--radius) var(--radius);
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .mode-banner.interviewer {
+    background: var(--navy-bg);
+    color: var(--navy);
+    border: 1.5px solid #b0c8e8;
+    border-top: none;
+  }
+  .mode-banner.applicant {
+    background: var(--applicant-bg);
+    color: var(--applicant);
+    border: 1.5px solid #a0d8b8;
+    border-top: none;
+  }
+
+  /* ===== セクション共通 ===== */
+  .section {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(31,78,121,0.08);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header {
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+  }
+  .mode-interviewer-active .section-header { background: var(--navy); }
+  .mode-applicant-active   .section-header { background: var(--applicant); }
+  .section-header .sec-num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-body { padding: 20px; }
+
+  /* ===== フォームグリッド ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  label.field-label { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .mode-applicant-active label.field-label { color: var(--applicant); }
+  label.field-label .req { color: #E05A5A; margin-left: 3px; font-size: 12px; }
+  .hint { font-size: 11px; color: #888; margin-top: 2px; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .mode-interviewer-active input:focus,
+  .mode-interviewer-active textarea:focus,
+  .mode-interviewer-active select:focus {
+    outline: none;
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(46,109,164,0.15);
+  }
+  .mode-applicant-active input:focus,
+  .mode-applicant-active textarea:focus,
+  .mode-applicant-active select:focus {
+    outline: none;
+    border-color: var(--applicant-light);
+    box-shadow: 0 0 0 3px rgba(34,168,90,0.15);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  input[type="number"] { max-width: 120px; }
+
+  /* ===== ラジオ・チェックボックス ===== */
+  .radio-group, .check-group {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 6px 0;
+  }
+  .radio-group label, .check-group label {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 14px; cursor: pointer; font-weight: normal; color: var(--text);
+  }
+  input[type="radio"], input[type="checkbox"] {
+    width: 16px; height: 16px; cursor: pointer;
+  }
+  .mode-interviewer-active input[type="radio"],
+  .mode-interviewer-active input[type="checkbox"] { accent-color: var(--navy); }
+  .mode-applicant-active input[type="radio"],
+  .mode-applicant-active input[type="checkbox"] { accent-color: var(--applicant); }
+
+  /* ===== 面接質問 ===== */
+  .question-block {
+    border: 1.5px solid var(--gray-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: var(--gray-light);
+  }
+  .question-block:last-child { margin-bottom: 0; }
+  .question-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .mode-applicant-active .question-title { color: var(--applicant); }
+  .question-purpose {
+    font-size: 12px; color: #666; margin-bottom: 10px;
+    padding-left: 8px; border-left: 3px solid var(--navy-light);
+  }
+  .mode-applicant-active .question-purpose { border-left-color: var(--applicant-light); }
+  .eval-label { font-size: 12px; font-weight: 700; color: #555; margin-top: 10px; margin-bottom: 4px; }
+
+  /* ===== 総合評価 ===== */
+  .overall-radio-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .overall-radio-group label {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border: 2px solid var(--gray-border);
+    border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 700; transition: all 0.2s;
+  }
+  .mode-interviewer-active .overall-radio-group label:has(input:checked) {
+    border-color: var(--navy); background: var(--navy-bg); color: var(--navy);
+  }
+
+  /* ===== 面接官モード：応募者検索 ===== */
+  .search-box {
+    background: var(--navy-bg);
+    border: 1.5px solid #b0c8e8;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .search-box h3 {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .search-grid {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;
+  }
+  .btn-search {
+    background: var(--navy); color: #fff; border: none;
+    padding: 10px 20px; border-radius: 6px; font-size: 14px;
+    font-weight: 700; cursor: pointer; white-space: nowrap; height: 42px;
+    transition: background 0.2s;
+  }
+  .btn-search:hover { background: var(--navy-light); }
+  .search-result {
+    margin-top: 12px; padding: 10px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 700; display: none;
+  }
+  .search-result.found { background: #d4edda; color: #155724; display: block; }
+  .search-result.notfound { background: #f8d7da; color: #721c24; display: block; }
+
+  /* ===== QRコードセクション ===== */
+  .qr-section {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(31,78,121,0.08);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .qr-section-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qr-body {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  #qrcode {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--gray-border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 8px;
+  }
+  .qr-info { flex: 1; }
+  .qr-info h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .qr-url {
+    font-size: 11px; color: #666; word-break: break-all;
+    background: var(--gray-light); padding: 8px 10px; border-radius: 6px;
+    margin-bottom: 10px; border: 1px solid var(--gray-border);
+  }
+  .btn-copy-url {
+    background: var(--navy-bg); color: var(--navy); border: 1.5px solid var(--navy-light);
+    padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-copy-url:hover { background: var(--navy); color: #fff; }
+
+  /* ===== 送信ボタン ===== */
+  .submit-area { text-align: center; padding: 10px 0 20px; }
+  .btn-submit {
+    color: #fff; border: none; padding: 16px 48px;
+    font-size: 17px; font-weight: 700; border-radius: 8px;
+    cursor: pointer; letter-spacing: 0.08em;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .btn-submit.interviewer { background: var(--navy); }
+  .btn-submit.interviewer:hover { background: var(--navy-light); }
+  .btn-submit.applicant { background: var(--applicant); }
+  .btn-submit.applicant:hover { background: var(--applicant-light); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: #aaa !important; cursor: not-allowed; }
+
+  /* ===== トースト通知 ===== */
+  #toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a1a2e; color: #fff; padding: 14px 28px;
+    border-radius: 8px; font-size: 15px; font-weight: 700;
+    opacity: 0; transition: all 0.35s ease; z-index: 9999;
+    white-space: nowrap; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.success { background: #1a6e3c; }
+  #toast.error   { background: #b91c1c; }
+
+  /* ===== 完了画面 ===== */
+  #complete-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(31,78,121,0.08);
+    margin-bottom: 24px;
+  }
+  #complete-screen.show { display: block; }
+  .complete-icon { font-size: 64px; margin-bottom: 16px; }
+  .complete-title { font-size: 22px; font-weight: 700; color: var(--applicant); margin-bottom: 10px; }
+  .complete-msg { font-size: 15px; color: #555; line-height: 1.8; }
+
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: 1; }
+    .page-header .subtitle { display: none; }
+    .btn-submit { width: 100%; padding: 16px 20px; }
+    .search-grid { grid-template-columns: 1fr 1fr; }
+    .search-grid .btn-search { grid-column: 1 / -1; }
+    .qr-body { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== GAS エンドポイント設定 ===== -->
+<script>
+  // ▼▼▼ GASデプロイ後に発行されたWebアプリURLをここに貼り付けてください ▼▼▼
+  const GAS_ENDPOINT = "ここにURLを貼る";
+  // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+</script>
+
+<!-- ===== ページヘッダー ===== -->
+<header class="page-header mode-interviewer" id="page-header">
+  <div class="logo-text">ULU GROUP</div>
+  <div class="subtitle" id="header-subtitle">面接官モード</div>
+</header>
+
+<!-- ===== モード切替タブ ===== -->
+<div class="mode-tabs">
+  <button class="mode-tab interviewer active" id="tab-interviewer" onclick="switchMode('interviewer')">
+    面接官モード
+  </button>
+  <button class="mode-tab applicant" id="tab-applicant" onclick="switchMode('applicant')">
+    応募者入力モード
+  </button>
+</div>
+
+<!-- ===== メインコンテナ ===== -->
+<div class="container">
+
+  <!-- モードバナー -->
+  <div class="mode-banner interviewer" id="mode-banner-interviewer">
+    面接官モード：応募者を氏名＋生年月日で検索し、評価・総合評価・次のアクションを追記・更新します
+  </div>
+  <div class="mode-banner applicant" id="mode-banner-applicant" style="display:none;">
+    応募者入力モード：ご自身の情報を入力して送信してください。面接前にご記入いただくと当日がスムーズです
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 面接官モード                                                  -->
+  <!-- ============================================================ -->
+  <div id="interviewer-panel" class="mode-interviewer-active">
+
+    <!-- QRコードセクション -->
+    <div class="qr-section">
+      <div class="qr-section-header">
+        QRコード — 応募者入力フォームの共有
+      </div>
+      <div class="qr-body">
+        <div id="qrcode"></div>
+        <div class="qr-info">
+          <h3>応募者にQRコードを読み取ってもらってください</h3>
+          <p style="font-size:13px;color:#555;margin-bottom:10px;">
+            スマートフォンのカメラでQRコードを読み取ると、応募者入力フォームが開きます。<br>
+            または下記URLを直接共有してください。
+          </p>
+          <div class="qr-url" id="qr-url-display">このファイルをブラウザで開くとURLが表示されます</div>
+          <button class="btn-copy-url" onclick="copyUrl()">URLをコピー</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 応募者検索 -->
+    <div class="search-box">
+      <h3>応募者を検索して評価を追記・更新</h3>
+      <div class="search-grid">
+        <div class="field-group">
+          <label class="field-label" for="search-name">氏名<span class="req">*</span></label>
+          <input type="text" id="search-name" placeholder="例：山田 太郎">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="search-birth">生年月日<span class="req">*</span></label>
+          <input type="date" id="search-birth">
+        </div>
+        <button class="btn-search" onclick="searchApplicant()">検索</button>
+      </div>
+      <div class="search-result" id="search-result"></div>
+    </div>
+
+    <!-- 評価フォーム（検索後に表示） -->
+    <div id="eval-form-area" style="display:none;">
+
+      <!-- Q1〜Q4 評価 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">1</span> 面接質問の評価
+        </div>
+        <div class="section-body">
+
+          <div class="question-block">
+            <div class="question-title">Q1. 長所と短所</div>
+            <div class="question-purpose">長所の理解と、短所との向き合い方を確認する</div>
+            <div id="q1-answer-display" style="font-size:13px;color:#444;background:#f9f9f9;padding:10px;border-radius:6px;margin-bottom:10px;min-height:40px;border:1px solid #e0e0e0;"></div>
+            <div class="eval-label">評価</div>
+            <div class="radio-group">
+              <label><input type="radio" name="q1_eval" value="自己理解あり"> 自己理解あり</label>
+              <label><input type="radio" name="q1_eval" value="やや浅い"> やや浅い</label>
+              <label><input type="radio" name="q1_eval" value="要確認"> 要確認</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q2. うちの印象と選んだ理由</div>
+            <div class="question-purpose">客観的な印象と、どうありたいかを確認する</div>
+            <div id="q2-answer-display" style="font-size:13px;color:#444;background:#f9f9f9;padding:10px;border-radius:6px;margin-bottom:10px;min-height:40px;border:1px solid #e0e0e0;"></div>
+            <div class="eval-label">評価</div>
+            <div class="radio-group">
+              <label><input type="radio" name="q2_eval" value="具体的"> 具体的</label>
+              <label><input type="radio" name="q2_eval" value="普通"> 普通</label>
+              <label><input type="radio" name="q2_eval" value="曖昧"> 曖昧</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q3. 今の会社を辞める理由</div>
+            <div class="question-purpose">他責になっていないか確認する（他責の人は定着しない）</div>
+            <div id="q3-answer-display" style="font-size:13px;color:#444;background:#f9f9f9;padding:10px;border-radius:6px;margin-bottom:10px;min-height:40px;border:1px solid #e0e0e0;"></div>
+            <div class="eval-label">評価</div>
+            <div class="radio-group">
+              <label><input type="radio" name="q3_eval" value="自責・建設的"> 自責・建設的</label>
+              <label><input type="radio" name="q3_eval" value="やや他責"> やや他責</label>
+              <label><input type="radio" name="q3_eval" value="完全他責"> 完全他責</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q4. 今後目指す姿</div>
+            <div class="question-purpose">独立志向 ／ 経営陣志向 ／ 経験・スキル志向 を確認する</div>
+            <div id="q4-answer-display" style="font-size:13px;color:#444;background:#f9f9f9;padding:10px;border-radius:6px;margin-bottom:10px;min-height:40px;border:1px solid #e0e0e0;"></div>
+            <div class="eval-label">評価</div>
+            <div class="radio-group">
+              <label><input type="radio" name="q4_eval" value="独立志向"> 独立志向</label>
+              <label><input type="radio" name="q4_eval" value="経営陣志向"> 経営陣志向</label>
+              <label><input type="radio" name="q4_eval" value="経験・スキル志向"> 経験・スキル志向</label>
+              <label><input type="radio" name="q4_eval" value="未定"> 未定</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 総合評価 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">2</span> 総合評価（面接官記入）
+        </div>
+        <div class="section-body">
+          <div class="form-grid">
+
+            <div class="field-group full">
+              <label class="field-label">総合評価</label>
+              <div class="overall-radio-group">
+                <label><input type="radio" name="overall" value="即採用"><span>即採用</span></label>
+                <label><input type="radio" name="overall" value="採用"><span>採用</span></label>
+                <label><input type="radio" name="overall" value="保留"><span>保留</span></label>
+                <label><input type="radio" name="overall" value="不採用"><span>不採用</span></label>
+              </div>
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="note">特記事項・メモ</label>
+              <textarea id="note" name="note" placeholder="気になった点・印象・補足など" rows="3"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="interviewer">面接官名</label>
+              <input type="text" id="interviewer" name="interviewer" placeholder="例：田中 花子">
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 次のアクション -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">3</span> 次のアクション
+        </div>
+        <div class="section-body">
+          <div class="form-grid">
+
+            <div class="field-group">
+              <label class="field-label" for="contact_deadline">合否連絡期日</label>
+              <input type="date" id="contact_deadline" name="contact_deadline">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">連絡手段</label>
+              <div class="radio-group">
+                <label><input type="radio" name="contact_method" value="電話"> 電話</label>
+                <label><input type="radio" name="contact_method" value="メール"> メール</label>
+                <label><input type="radio" name="contact_method" value="LINE"> LINE</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="contact_person">連絡担当者</label>
+              <input type="text" id="contact_person" name="contact_person" placeholder="担当者名">
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="next_action_note">備考（次回面接・提出書類等）</label>
+              <textarea id="next_action_note" name="next_action_note" placeholder="次回面接の日程、提出書類の案内など" rows="3"></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 送信ボタン -->
+      <div class="submit-area">
+        <button type="button" class="btn-submit interviewer" id="submit-interviewer" onclick="submitInterviewer()">
+          評価を更新する
+        </button>
+      </div>
+
+    </div><!-- /eval-form-area -->
+  </div><!-- /interviewer-panel -->
+
+
+  <!-- ============================================================ -->
+  <!-- 応募者モード                                                  -->
+  <!-- ============================================================ -->
+  <div id="applicant-panel" style="display:none;" class="mode-applicant-active">
+
+    <!-- 完了画面 -->
+    <div id="complete-screen">
+      <div class="complete-icon">✅</div>
+      <div class="complete-title">送信が完了しました</div>
+      <div class="complete-msg">
+        ご入力ありがとうございます。<br>
+        面接当日にお会いできることを楽しみにしております。<br><br>
+        <strong>ULU GROUP</strong>
+      </div>
+    </div>
+
+    <form id="applicant-form" novalidate>
+
+      <!-- セクション1：基本情報 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">1</span> 基本情報
+        </div>
+        <div class="section-body">
+          <div class="form-grid">
+
+            <div class="field-group">
+              <label class="field-label" for="a-name">氏名<span class="req">*</span></label>
+              <input type="text" id="a-name" name="name" placeholder="例：山田 太郎">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-furigana">フリガナ</label>
+              <input type="text" id="a-furigana" name="furigana" placeholder="例：ヤマダ タロウ">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-birthdate">生年月日<span class="req">*</span></label>
+              <input type="date" id="a-birthdate" name="birthdate">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">性別<span class="req">*</span></label>
+              <div class="radio-group">
+                <label><input type="radio" name="gender" value="男性"> 男性</label>
+                <label><input type="radio" name="gender" value="女性"> 女性</label>
+              </div>
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="a-address">住所</label>
+              <input type="text" id="a-address" name="address" placeholder="例：東京都渋谷区〇〇1-2-3">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-phone">電話番号</label>
+              <input type="tel" id="a-phone" name="phone" placeholder="例：090-1234-5678">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-education">最終学歴</label>
+              <input type="text" id="a-education" name="education" placeholder="例：〇〇大学 〇〇学部 卒業">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-license">保有資格</label>
+              <input type="text" id="a-license" name="license" placeholder="例：柔整師・鍼灸師・PT・AT 等">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-source">応募経路</label>
+              <input type="text" id="a-source" name="source" placeholder="例：Indeed / 紹介 / SNS">
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="a-career">職歴</label>
+              <textarea id="a-career" name="career" placeholder="これまでの職歴を記入してください" rows="3"></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション2：希望条件 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">2</span> 希望条件
+        </div>
+        <div class="section-body">
+          <div class="form-grid">
+
+            <div class="field-group full">
+              <label class="field-label">希望勤務形態</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="work_type" value="正社員"> 正社員</label>
+                <label><input type="checkbox" name="work_type" value="パート"> パート</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-desired_salary">希望給与・時給</label>
+              <input type="text" id="a-desired_salary" name="desired_salary" placeholder="例：月給25万円 / 時給1,200円">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-start_date">勤務開始可能日</label>
+              <input type="date" id="a-start_date" name="start_date">
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label">勤務可能曜日</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="work_days" value="月"> 月</label>
+                <label><input type="checkbox" name="work_days" value="火"> 火</label>
+                <label><input type="checkbox" name="work_days" value="水"> 水</label>
+                <label><input type="checkbox" name="work_days" value="木"> 木</label>
+                <label><input type="checkbox" name="work_days" value="金"> 金</label>
+                <label><input type="checkbox" name="work_days" value="土"> 土</label>
+                <label><input type="checkbox" name="work_days" value="日"> 日</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-work_hours">希望勤務時間帯</label>
+              <input type="text" id="a-work_hours" name="work_hours" placeholder="例：9〜18時">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Wワーク</label>
+              <div class="radio-group">
+                <label><input type="radio" name="double_work" value="あり"> あり</label>
+                <label><input type="radio" name="double_work" value="なし"> なし</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-experience_years">施術経験年数</label>
+              <input type="number" id="a-experience_years" name="experience_years" min="0" max="50" placeholder="0">
+              <span class="hint">年</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-specialty">得意な施術・専門分野</label>
+              <input type="text" id="a-specialty" name="specialty" placeholder="例：スポーツ外傷・テーピング">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">車・バイク通勤</label>
+              <div class="radio-group">
+                <label><input type="radio" name="commute" value="可"> 可</label>
+                <label><input type="radio" name="commute" value="不可"> 不可</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション3：事前アンケート -->
+      <div class="section">
+        <div class="section-header">
+          <span class="sec-num">3</span> 事前アンケート（面接前にご記入ください）
+        </div>
+        <div class="section-body">
+
+          <div class="question-block">
+            <div class="question-title">Q1. あなたの長所と短所を教えてください</div>
+            <textarea name="q1_memo" placeholder="自由に記入してください" rows="4"></textarea>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q2. ULU GROUPの印象と、応募した理由を教えてください</div>
+            <textarea name="q2_memo" placeholder="自由に記入してください" rows="4"></textarea>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q3. 現在（または直前）の職場を辞める（辞めた）理由を教えてください</div>
+            <textarea name="q3_memo" placeholder="自由に記入してください" rows="4"></textarea>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">Q4. 今後、どのような姿を目指していますか？</div>
+            <textarea name="q4_memo" placeholder="例：独立して自分のサロンを持ちたい / スポーツトレーナーとして活躍したい" rows="4"></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 送信ボタン -->
+      <div class="submit-area">
+        <button type="button" class="btn-submit applicant" id="submit-applicant" onclick="submitApplicant()">
+          送信する
+        </button>
+      </div>
+
+    </form>
+  </div><!-- /applicant-panel -->
+
+</div><!-- /container -->
+
+<!-- ===== トースト通知 ===== -->
+<div id="toast"></div>
+
+<!-- ===== JavaScript ===== -->
+<script>
+// ============================================================
+// 現在の検索結果（行番号を保持）
+// ============================================================
+let currentRowIndex = -1; // スプレッドシート上の行番号（1始まり）
+
+// ============================================================
+// モード切替
+// ============================================================
+function switchMode(mode) {
+  const header       = document.getElementById('page-header');
+  const subtitle     = document.getElementById('header-subtitle');
+  const tabI         = document.getElementById('tab-interviewer');
+  const tabA         = document.getElementById('tab-applicant');
+  const panelI       = document.getElementById('interviewer-panel');
+  const panelA       = document.getElementById('applicant-panel');
+  const bannerI      = document.getElementById('mode-banner-interviewer');
+  const bannerA      = document.getElementById('mode-banner-applicant');
+
+  if (mode === 'interviewer') {
+    header.className   = 'page-header mode-interviewer';
+    subtitle.textContent = '面接官モード';
+    tabI.classList.add('active');
+    tabA.classList.remove('active');
+    panelI.style.display = '';
+    panelA.style.display = 'none';
+    bannerI.style.display = '';
+    bannerA.style.display = 'none';
+  } else {
+    header.className   = 'page-header mode-applicant';
+    subtitle.textContent = '応募者入力モード';
+    tabA.classList.add('active');
+    tabI.classList.remove('active');
+    panelA.style.display = '';
+    panelI.style.display = 'none';
+    bannerA.style.display = '';
+    bannerI.style.display = 'none';
+  }
+}
+
+// ============================================================
+// QRコード生成
+// ============================================================
+(function initQR() {
+  const url = window.location.href;
+  document.getElementById('qr-url-display').textContent = url;
+
+  // QRコードをURLのハッシュ付きで生成（応募者モードへ直接遷移）
+  const applicantUrl = url.split('#')[0] + '#applicant';
+  new QRCode(document.getElementById('qrcode'), {
+    text: applicantUrl,
+    width: 144,
+    height: 144,
+    colorDark: '#1F4E79',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  document.getElementById('qr-url-display').textContent = applicantUrl;
+})();
+
+// ハッシュで応募者モードを自動起動
+if (window.location.hash === '#applicant') {
+  switchMode('applicant');
+}
+
+// URLコピー
+function copyUrl() {
+  const url = document.getElementById('qr-url-display').textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    showToast('URLをコピーしました', 'success');
+  }).catch(() => {
+    showToast('コピーに失敗しました', 'error');
+  });
+}
+
+// ============================================================
+// ユーティリティ
+// ============================================================
+function getCheckedValues(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`))
+              .map(el => el.value).join('、');
+}
+function getRadioValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = 'show ' + type;
+  setTimeout(() => { t.className = ''; }, 3500);
+}
+
+// ============================================================
+// 面接官モード：応募者検索
+// ============================================================
+function searchApplicant() {
+  const name  = document.getElementById('search-name').value.trim();
+  const birth = document.getElementById('search-birth').value;
+  const result = document.getElementById('search-result');
+
+  if (!name || !birth) {
+    showToast('氏名と生年月日を入力してください', 'error');
+    return;
+  }
+
+  const btn = document.querySelector('.btn-search');
+  btn.disabled = true;
+  btn.textContent = '検索中...';
+
+  fetch(GAS_ENDPOINT + '?action=search&name=' + encodeURIComponent(name) + '&birthdate=' + encodeURIComponent(birth))
+    .then(res => res.json())
+    .then(data => {
+      if (data.found) {
+        currentRowIndex = data.rowIndex;
+        result.className = 'search-result found';
+        result.textContent = `「${name}」さんのデータが見つかりました（行 ${data.rowIndex}）。下記フォームに評価を入力して更新してください。`;
+        document.getElementById('eval-form-area').style.display = '';
+
+        // 応募者の回答を表示
+        document.getElementById('q1-answer-display').textContent = data.q1_memo || '（未入力）';
+        document.getElementById('q2-answer-display').textContent = data.q2_memo || '（未入力）';
+        document.getElementById('q3-answer-display').textContent = data.q3_memo || '（未入力）';
+        document.getElementById('q4-answer-display').textContent = data.q4_memo || '（未入力）';
+
+        // 既存の評価があれば復元
+        restoreRadio('q1_eval', data.q1_eval);
+        restoreRadio('q2_eval', data.q2_eval);
+        restoreRadio('q3_eval', data.q3_eval);
+        restoreRadio('q4_eval', data.q4_eval);
+        restoreRadio('overall', data.overall);
+        if (data.note)             document.getElementById('note').value = data.note;
+        if (data.interviewer)      document.getElementById('interviewer').value = data.interviewer;
+        if (data.contact_deadline) document.getElementById('contact_deadline').value = data.contact_deadline;
+        restoreRadio('contact_method', data.contact_method);
+        if (data.contact_person)   document.getElementById('contact_person').value = data.contact_person;
+        if (data.next_action_note) document.getElementById('next_action_note').value = data.next_action_note;
+
+        // スクロール
+        document.getElementById('eval-form-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        currentRowIndex = -1;
+        result.className = 'search-result notfound';
+        result.textContent = `「${name}」さんのデータが見つかりませんでした。氏名・生年月日を確認してください。`;
+        document.getElementById('eval-form-area').style.display = 'none';
+      }
+    })
+    .catch(() => {
+      result.className = 'search-result notfound';
+      result.textContent = 'サーバーへの接続に失敗しました。GASのURLを確認してください。';
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = '検索';
+    });
+}
+
+function restoreRadio(name, value) {
+  if (!value) return;
+  const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (el) el.checked = true;
+}
+
+// ============================================================
+// 面接官モード：評価更新送信
+// ============================================================
+function submitInterviewer() {
+  if (currentRowIndex < 0) {
+    showToast('先に応募者を検索してください', 'error');
+    return;
+  }
+  if (!confirm('評価をスプレッドシートに更新してよいですか？')) return;
+
+  const payload = {
+    action:           'update',
+    rowIndex:         currentRowIndex,
+    q1_eval:          getRadioValue('q1_eval'),
+    q2_eval:          getRadioValue('q2_eval'),
+    q3_eval:          getRadioValue('q3_eval'),
+    q4_eval:          getRadioValue('q4_eval'),
+    overall:          getRadioValue('overall'),
+    note:             document.getElementById('note').value.trim(),
+    interviewer:      document.getElementById('interviewer').value.trim(),
+    contact_deadline: document.getElementById('contact_deadline').value,
+    contact_method:   getRadioValue('contact_method'),
+    contact_person:   document.getElementById('contact_person').value.trim(),
+    next_action_note: document.getElementById('next_action_note').value.trim()
+  };
+
+  const btn = document.getElementById('submit-interviewer');
+  btn.disabled = true;
+  btn.textContent = '更新中...';
+
+  fetch(GAS_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    showToast('評価を更新しました ✓', 'success');
+    // 面接官名は保持、それ以外のフォームをリセット
+    const interviewerVal = document.getElementById('interviewer').value;
+    document.querySelectorAll('#eval-form-area input[type="radio"]').forEach(r => r.checked = false);
+    document.getElementById('note').value = '';
+    document.getElementById('contact_deadline').value = '';
+    document.getElementById('contact_person').value = '';
+    document.getElementById('next_action_note').value = '';
+    document.getElementById('interviewer').value = interviewerVal;
+    document.getElementById('eval-form-area').style.display = 'none';
+    document.getElementById('search-result').className = 'search-result';
+    document.getElementById('search-name').value = '';
+    document.getElementById('search-birth').value = '';
+    currentRowIndex = -1;
+  })
+  .catch(() => {
+    showToast('更新に失敗しました。再度お試しください', 'error');
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = '評価を更新する';
+  });
+}
+
+// ============================================================
+// 応募者モード：新規送信
+// ============================================================
+function submitApplicant() {
+  const name      = document.getElementById('a-name').value.trim();
+  const birthdate = document.getElementById('a-birthdate').value;
+  const gender    = getRadioValue('gender');
+
+  if (!name || !birthdate || !gender) {
+    showToast('氏名・生年月日・性別は必須です', 'error');
+    return;
+  }
+
+  if (!confirm('入力内容を送信してよいですか？')) return;
+
+  const payload = {
+    action:           'insert',
+    name:             name,
+    furigana:         document.getElementById('a-furigana').value.trim(),
+    birthdate:        birthdate,
+    gender:           gender,
+    address:          document.getElementById('a-address').value.trim(),
+    phone:            document.getElementById('a-phone').value.trim(),
+    education:        document.getElementById('a-education').value.trim(),
+    license:          document.getElementById('a-license').value.trim(),
+    career:           document.getElementById('a-career').value.trim(),
+    source:           document.getElementById('a-source').value.trim(),
+    work_type:        getCheckedValues('work_type'),
+    desired_salary:   document.getElementById('a-desired_salary').value.trim(),
+    start_date:       document.getElementById('a-start_date').value,
+    work_days:        getCheckedValues('work_days'),
+    work_hours:       document.getElementById('a-work_hours').value.trim(),
+    double_work:      getRadioValue('double_work'),
+    experience_years: document.getElementById('a-experience_years').value,
+    specialty:        document.getElementById('a-specialty').value.trim(),
+    commute:          getRadioValue('commute'),
+    q1_memo:          document.querySelector('[name="q1_memo"]').value.trim(),
+    q2_memo:          document.querySelector('[name="q2_memo"]').value.trim(),
+    q3_memo:          document.querySelector('[name="q3_memo"]').value.trim(),
+    q4_memo:          document.querySelector('[name="q4_memo"]').value.trim()
+  };
+
+  const btn = document.getElementById('submit-applicant');
+  btn.disabled = true;
+  btn.textContent = '送信中...';
+
+  fetch(GAS_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    document.getElementById('applicant-form').style.display = 'none';
+    document.getElementById('complete-screen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+  .catch(() => {
+    showToast('送信に失敗しました。再度お試しください', 'error');
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = '送信する';
+  });
+}
+</script>
+
+</body>
+</html>
